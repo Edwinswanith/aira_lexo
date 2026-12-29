@@ -2744,3 +2744,143 @@ button[aria-busy="true"] {
   padding: 0 18px;
   white-space: nowrap;
 }
+
+/* Harness link: homepage only, in the top bar above the hero image */
+.harness-link {
+  position: absolute;
+  top: 47px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  transform: translateY(-50%);
+}
+
+.harness-face {
+  position: relative;
+  display: block;
+  width: 76px;
+  transition: transform 180ms ease;
+}
+
+.harness-face img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.harness-face .harness-smile {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.harness-text strong,
+.harness-text small {
+  display: block;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.harness-text strong {
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  transition: color 180ms ease;
+}
+
+.harness-text small {
+  color: var(--slate);
+  font-size: 12.5px;
+}
+
+.harness-short {
+  display: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.harness-arrow {
+  color: var(--violet);
+}
+
+.harness-link:focus-visible .harness-smile {
+  opacity: 1;
+}
+
+.harness-link:focus-visible .harness-face img:first-child {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .harness-link:hover .harness-smile {
+    opacity: 1;
+  }
+
+  .harness-link:hover .harness-face img:first-child {
+    opacity: 0;
+  }
+
+  .harness-link:hover strong,
+  .harness-link:hover .harness-short {
+    color: var(--violet);
+  }
+}
+
+/* The full label needs the wide margin beside the centred header */
+@media (max-width: 1879px) {
+  .harness-link {
+    right: 20px;
+    width: 64px;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .harness-face {
+    width: 62px;
+  }
+
+  .harness-text,
+  .harness-arrow {
+    display: none;
+  }
+
+  .harness-short {
+    display: block;
+  }
+}
+
+@media (min-width: 981px) and (max-width: 1439px) {
+  .has-harness .header-inner {
+    width: auto;
+    margin: 0 104px 0 20px;
+  }
+}
+
+@media (min-width: 981px) and (max-width: 1160px) {
+  .has-harness .header-inner,
+  .has-harness .desktop-nav {
+    gap: 16px;
+  }
+
+  .has-harness .header-cta {
+    padding-inline: 16px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 980px) {
+  .harness-link {
+    top: 37px;
+    right: 78px;
+    width: 54px;
+  }
+
+  .harness-face {
+    width: 50px;
+  }
+
+  .harness-short {
+    font-size: 11px;
+  }
+}

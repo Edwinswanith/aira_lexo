@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { List, X } from "@phosphor-icons/react";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, List, X } from "@phosphor-icons/react";
 import { useState } from "react";
 
 const nav = [
@@ -14,13 +15,35 @@ const nav = [
   ["Founders", "/founders"],
 ];
 
+/** Harness is a separate, non-medical product, so the link always carries its name. */
+function HarnessLink() {
+  return (
+    <a
+      className="harness-link plausible-event-name=harness_click"
+      href="https://harness-chatbot.web.app/"
+      target="_blank"
+      rel="noopener"
+      aria-label="Try Harness, our AI agent workspace (opens in a new tab)"
+    >
+      <span className="harness-face" aria-hidden="true">
+        <Image src="/images/harness/alfred.webp" alt="" width={160} height={134} priority />
+        <Image className="harness-smile" src="/images/harness/alfred-smile.webp" alt="" width={160} height={134} />
+      </span>
+      <span className="harness-text"><strong>Try Harness</strong><small>Our AI agent workspace</small></span>
+      <span className="harness-short">Harness</span>
+      <ArrowUpRight className="harness-arrow" size={18} weight="bold" aria-hidden="true" />
+    </a>
+  );
+}
+
 /** `showBuy` is decided on the server, so Buy only appears while the store is switched on. */
 export function Header({ showBuy = false }: { showBuy?: boolean }) {
   const [open, setOpen] = useState(false);
+  const showHarness = usePathname() === "/";
   const links = showBuy ? [...nav, ["Buy", "/buy"]] : nav;
 
   return (
-    <header className="site-header">
+    <header className={`site-header${showHarness ? " has-harness" : ""}`}>
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label="Aira home" prefetch={false}>
           <span className="brand-logo-shell" aria-hidden="true">
@@ -43,6 +66,7 @@ export function Header({ showBuy = false }: { showBuy?: boolean }) {
           {open ? <X size={22} /> : <List size={22} />}
         </button>
       </div>
+      {showHarness && <HarnessLink />}
       {open && (
         <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
           {links.map(([label, href]) => (

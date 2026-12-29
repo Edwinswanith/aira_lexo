@@ -36,3 +36,16 @@ test("founders page exposes accountable roles and public profile links", async (
   await expect(page.getByRole("link", { name: /Dr\. Pon Shamli Duraisamy's public LinkedIn profile/ })).toHaveCount(2);
   await expect(page.getByRole("link", { name: /Raghul Senthilnathan's public LinkedIn profile/ })).toHaveAttribute("href", "https://www.linkedin.com/in/raghul-snn/");
 });
+
+test("homepage links to Harness from the top bar, clear of the hero image", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const link = page.getByRole("link", { name: /Try Harness/ });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute("href", "https://harness-chatbot.web.app/");
+  await expect(link).toHaveAttribute("target", "_blank");
+  const linkBox = (await link.boundingBox())!;
+  const imageBox = (await page.locator(".hero-image-shell").boundingBox())!;
+  expect(linkBox.y + linkBox.height).toBeLessThanOrEqual(imageBox.y);
+  await page.goto("/product", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("link", { name: /Try Harness/ })).toHaveCount(0);
+});
