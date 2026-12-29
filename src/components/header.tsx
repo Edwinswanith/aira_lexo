@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, List, X } from "@phosphor-icons/react";
 import { useState } from "react";
+import { HarnessFace } from "@/components/harness-face";
 
 const nav = [
   ["Product", "/product"],
@@ -25,10 +26,7 @@ function HarnessLink() {
       rel="noopener"
       aria-label="Try Harness, our AI agent workspace (opens in a new tab)"
     >
-      <span className="harness-face" aria-hidden="true">
-        <Image src="/images/harness/alfred.webp" alt="" width={160} height={134} priority />
-        <Image className="harness-smile" src="/images/harness/alfred-smile.webp" alt="" width={160} height={134} />
-      </span>
+      <HarnessFace />
       <span className="harness-text"><strong>Try Harness</strong><small>Our AI agent workspace</small></span>
       <span className="harness-short">Harness</span>
       <ArrowUpRight className="harness-arrow" size={18} weight="bold" aria-hidden="true" />

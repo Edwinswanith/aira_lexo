@@ -2760,7 +2760,6 @@ button[aria-busy="true"] {
   position: relative;
   display: block;
   width: 76px;
-  transition: transform 180ms ease;
 }
 
 .harness-face img {
@@ -2769,10 +2768,11 @@ button[aria-busy="true"] {
   height: auto;
 }
 
-.harness-face .harness-smile {
+.harness-face svg {
   position: absolute;
   inset: 0;
-  opacity: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .harness-text strong,
@@ -2804,23 +2804,7 @@ button[aria-busy="true"] {
   color: var(--violet);
 }
 
-.harness-link:focus-visible .harness-smile {
-  opacity: 1;
-}
-
-.harness-link:focus-visible .harness-face img:first-child {
-  opacity: 0;
-}
-
 @media (hover: hover) {
-  .harness-link:hover .harness-smile {
-    opacity: 1;
-  }
-
-  .harness-link:hover .harness-face img:first-child {
-    opacity: 0;
-  }
-
   .harness-link:hover strong,
   .harness-link:hover .harness-short {
     color: var(--violet);

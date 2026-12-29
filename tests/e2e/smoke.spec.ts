@@ -49,3 +49,19 @@ test("homepage links to Harness from the top bar, clear of the hero image", asyn
   await page.goto("/product", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("link", { name: /Try Harness/ })).toHaveCount(0);
 });
+
+test("Alfred looks towards the cursor and smiles on hover", async ({ page, isMobile }) => {
+  test.skip(isMobile, "There is no cursor on phones");
+  await page.goto("/", { waitUntil: "load" });
+  const face = page.locator(".harness-face");
+  const box = (await face.boundingBox())!;
+  const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  const eyes = face.locator("svg g g").nth(1);
+  const eyeX = async () => Number((await eyes.getAttribute("transform"))!.match(/-?[\d.]+/)![0]);
+  await page.mouse.move(centre.x - 150, centre.y);
+  await expect.poll(eyeX).toBeLessThan(-6);
+  const calm = await face.locator("svg > g > path").getAttribute("d");
+  await page.mouse.move(centre.x + 28, centre.y);
+  await expect.poll(eyeX).toBeGreaterThan(5);
+  await expect.poll(() => face.locator("svg > g > path").getAttribute("d")).not.toBe(calm);
+});
