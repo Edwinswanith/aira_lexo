@@ -21,10 +21,8 @@ function HarnessLink() {
   return (
     <a
       className="harness-link plausible-event-name=harness_click"
-      href="https://harness-chatbot.web.app/"
-      target="_blank"
-      rel="noopener"
-      aria-label="Try Harness, our AI agent workspace (opens in a new tab)"
+      href="/harness"
+      aria-label="Try Harness, our AI agent workspace"
     >
       <HarnessFace />
       <span className="harness-text"><strong>Try Harness</strong><small>Our AI agent workspace</small></span>
