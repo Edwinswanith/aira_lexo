@@ -41,8 +41,8 @@ test("homepage links to Harness from the top bar, clear of the hero image", asyn
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const link = page.getByRole("link", { name: /Try Harness/ });
   await expect(link).toBeVisible();
-  await expect(link).toHaveAttribute("href", "https://harness-chatbot.web.app/");
-  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link).toHaveAttribute("href", "/harness");
+  expect(await link.getAttribute("target")).toBeNull();
   const linkBox = (await link.boundingBox())!;
   const imageBox = (await page.locator(".hero-image-shell").boundingBox())!;
   expect(linkBox.y + linkBox.height).toBeLessThanOrEqual(imageBox.y);

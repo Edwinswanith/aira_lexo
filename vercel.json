@@ -4,5 +4,15 @@
       "path": "/api/cron/retry-notifications",
       "schedule": "15 2 * * *"
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/harness",
+      "destination": "https://harness-chatbot--aira-subpath-yh4n7kmv.web.app/"
+    },
+    {
+      "source": "/harness/:path*",
+      "destination": "https://harness-chatbot--aira-subpath-yh4n7kmv.web.app/:path*"
+    }
   ]
 }
