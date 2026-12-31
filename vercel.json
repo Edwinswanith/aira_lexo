@@ -8,11 +8,11 @@
   "rewrites": [
     {
       "source": "/harness",
-      "destination": "airalexo-harness-path.web.app/"
+      "destination": "https://airalexo-harness-path.web.app/"
     },
     {
       "source": "/harness/:path*",
-      "destination": "airalexo-harness-path.web.app/:path*"
+      "destination": "https://airalexo-harness-path.web.app/:path*"
     }
   ]
 }
